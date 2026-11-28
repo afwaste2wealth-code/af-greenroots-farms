@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#174d35">
+<title>A&F GreenRoots Farms | Management System</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--green:#174d35;--green2:#236847;--leaf:#eaf4ed;--gold:#d7a84a;--ink:#203129;--muted:#718078;--line:#dce6df;--paper:#f5f8f5;--white:#fff;--red:#b84236;--shadow:0 8px 26px rgba(22,55,37,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:258px;background:var(--green);color:white;padding:20px 14px;overflow:auto;z-index:20}.brand{padding:5px 9px 20px;border-bottom:1px solid #ffffff2a}.brand strong{display:block;font-size:19px;letter-spacing:.1px}.brand small{display:block;color:#c8dfd0;margin-top:5px}.brand .motto{font-size:11px;color:#f0d99f;margin-top:9px}.navgroup{margin-top:17px}.navlabel{font-size:10px;letter-spacing:1.1px;color:#a9c9b5;padding:0 10px 7px;font-weight:800}.navbtn{width:100%;border:0;background:transparent;color:#e5f0e9;text-align:left;padding:10px;border-radius:8px;margin:2px 0;display:flex;gap:10px;align-items:center}.navbtn:hover,.navbtn.active{background:#ffffff1c;color:white}.navbtn .ico{width:20px;text-align:center}.sidefoot{margin-top:22px;padding:12px 9px;color:#bad2c3;font-size:11px;border-top:1px solid #ffffff2a}.main{margin-left:258px;padding:22px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:white;border:1px solid var(--line);border-radius:13px;padding:15px 18px;box-shadow:var(--shadow)}.topbar h1{margin:0;font-size:22px}.subtitle{font-size:12px;color:var(--muted);margin-top:3px}.topright{display:flex;align-items:center;gap:10px}.userpill{font-size:12px;color:var(--muted);text-align:right}.mobilemenu{display:none;border:1px solid var(--line);background:white;border-radius:8px;padding:8px 11px}.view{margin-top:17px}.hero{background:linear-gradient(115deg,#174d35,#286d49);color:white;border-radius:15px;padding:22px;display:flex;justify-content:space-between;gap:20px;align-items:center;box-shadow:var(--shadow)}.hero h2{margin:0 0 7px;font-size:22px}.hero p{margin:0;color:#d9e9df;max-width:760px}.phase{display:inline-block;margin-top:13px;background:#ffffff20;border:1px solid #ffffff40;border-radius:30px;padding:6px 11px;font-size:11px;font-weight:700}.hero .heroicon{font-size:48px;opacity:.9}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}.kpi,.panel,.module-card{background:white;border:1px solid var(--line);border-radius:12px;padding:15px;box-shadow:var(--shadow)}.kpi .klabel{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}.kpi .kvalue{font-size:25px;font-weight:800;margin-top:5px;color:var(--green)}.kpi .knote{font-size:11px;color:var(--muted);margin-top:3px}.twocol{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.panel h3{margin:0 0 12px;font-size:15px}.quickgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.quick{border:1px solid var(--line);background:#f8fbf8;padding:12px;border-radius:9px;text-align:left;color:var(--green);font-weight:700}.quick span{display:block;font-size:20px;margin-bottom:5px}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed #cbd9cf;border-radius:10px;background:#fbfdfb}.empty b{display:block;color:var(--ink);margin-bottom:4px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.toolbar h2{margin:0;font-size:19px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:white;color:var(--ink);font-weight:650}.btn.primary{background:var(--green2);border-color:var(--green2);color:white}.btn.danger{color:var(--red);border-color:#e7c7c3}.btn.small{padding:6px 9px;font-size:12px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:white}table{border-collapse:collapse;width:100%;min-width:720px;font-size:12px}th,td{padding:10px 11px;text-align:left;border-bottom:1px solid #edf1ee;vertical-align:top}th{background:#f1f6f2;color:#496151;font-size:10px;text-transform:uppercase;letter-spacing:.5px;position:sticky;top:0}tr:last-child td{border-bottom:0}.muted{color:var(--muted)}.status{display:inline-block;padding:3px 8px;border-radius:20px;background:#eef4ef;color:#43614c;font-size:10px;font-weight:750}.status.ongoing,.status.in-progress{background:#fff4dc;color:#8a6115}.status.delayed,.status.overdue,.status.needs-attention{background:#fdecea;color:#a33b32}.status.completed,.status.active{background:#e7f5eb;color:#21613b}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field label{display:block;font-size:11px;font-weight:750;color:#53665a;margin-bottom:5px}.field input,.field select,.field textarea,.search{width:100%;padding:10px;border:1px solid #ccd9d0;border-radius:8px;background:white;color:var(--ink);outline:none}.field textarea{min-height:78px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:#438c62;box-shadow:0 0 0 3px #438c621a}.field.full{grid-column:1/-1}.modalback{position:fixed;inset:0;background:#10251ab3;z-index:60;display:flex;align-items:center;justify-content:center;padding:12px}.modal{width:min(760px,100%);max-height:94vh;overflow:auto;background:white;border-radius:14px;padding:19px;box-shadow:0 20px 60px #0003}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modalhead h3{margin:0}.close{border:0;background:#f0f4f1;border-radius:8px;padding:7px 10px}.formfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.search{max-width:280px}.notice{border:1px solid #e7d8ae;background:#fff9e9;color:#6d551c;border-radius:10px;padding:11px 13px;font-size:12px;margin-bottom:13px}.success{border-color:#c9e2d0;background:#eff8f1;color:#285d3b}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.tab{border:1px solid var(--line);background:white;border-radius:30px;padding:7px 11px;font-size:12px}.tab.active{background:var(--green);color:white;border-color:var(--green)}.barrow{display:grid;grid-template-columns:125px 1fr 40px;gap:9px;align-items:center;margin:9px 0;font-size:12px}.barbg{height:9px;border-radius:20px;background:#edf2ee;overflow:hidden}.barfill{height:100%;background:#4b9465;border-radius:20px}.footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}.hidden{display:none!important}.setup{max-width:540px;margin:7vh auto;background:white;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow)}.setup h1{color:var(--green)}.setup p{color:var(--muted)}.setup .field{margin:12px 0}.pill{display:inline-block;background:#f0f5f1;border-radius:30px;padding:4px 9px;font-size:11px;color:#536b5a}
+@media(max-width:1050px){.kpis{grid-template-columns:repeat(2,1fr)}.twocol{grid-template-columns:1fr}}
+@media(max-width:720px){.sidebar{transform:translateX(-105%);transition:transform .2s;width:275px;box-shadow:0 0 30px #0003}.sidebar.open{transform:translateX(0)}.main{margin-left:0;padding:12px}.mobilemenu{display:inline-block}.topbar{padding:12px}.topbar h1{font-size:17px}.userpill{display:none}.hero{padding:17px}.hero h2{font-size:19px}.hero .heroicon{font-size:35px}.kpis{gap:8px}.kpi{padding:12px}.kpi .kvalue{font-size:21px}.quickgrid{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.search{max-width:100%;width:100%}}
+@media(max-width:390px){.kpis{grid-template-columns:1fr 1fr}.hero .heroicon{display:none}}
+</style>
+</head>
+<body>
+<div id="setupScreen" class="setup hidden">
+  <div class="pill">FIRST-TIME SETUP · LOCAL DEVICE</div>
+  <h1>A&F GreenRoots Farms</h1>
+  <p>Set up the farm workspace on this device. This creates the local Director profile; it does not create a cloud account or secure a shared server.</p>
+  <div class="field"><label>Director / Administrator name</label><input id="setupName" placeholder="Enter your name" autocomplete="name"></div>
+  <div class="field"><label>Optional device passcode (4+ characters)</label><input id="setupPin" type="password" placeholder="Create a local passcode"></div>
+  <div class="notice">Records are saved in this browser on this device. Use Settings → Backup regularly. Multi-device cloud synchronisation is not connected yet.</div>
+  <button class="btn primary" id="finishSetup">Create farm workspace</button>
+</div>
+<div id="loginScreen" class="setup hidden">
+  <div class="pill">A&F GREENROOTS FARMS LTD</div><h1>Welcome back</h1><p>Unlock this device's farm workspace.</p>
+  <div class="field"><label>Passcode</label><input id="loginPin" type="password" placeholder="Device passcode"></div>
+  <button class="btn primary" id="unlockBtn">Unlock</button>
+  <p id="loginError" class="muted"></p>
+</div>
+<div id="appShell" class="shell hidden">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><strong>🌱 A&F GreenRoots</strong><small>FARMS LTD · MANAGEMENT SYSTEM</small><div class="motto">Growing Life. Nurturing Wealth.</div></div>
+  <div id="navigation"></div>
+  <div class="sidefoot">Independent farm workspace<br>Build 1.0 · Local-first</div>
+</aside>
+<main class="main">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:10px"><button class="mobilemenu" id="menuBtn">☰</button><div><h1 id="pageTitle">Director Dashboard</h1><div class="subtitle" id="pageSubtitle">From construction to a productive farm</div></div></div>
+    <div class="topright"><div class="userpill"><b id="userName"></b><br><span id="todayLabel"></span></div><button class="btn small" id="backupTop">Backup</button></div>
+  </div>
+  <div id="view" class="view"></div>
+  <div class="footer">A&F GreenRoots Farms Ltd · Growing Life. Nurturing Wealth.</div>
+</main>
+</div>
+<div id="modalRoot"></div>
+<input type="file" id="restoreFile" accept=".json,application/json" class="hidden">
+<script src="app.js"></script>
+</body>
+</html>
