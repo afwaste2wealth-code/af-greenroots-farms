@@ -1,0 +1,33 @@
+A&F GREENROOTS FARMS — INSTALLATION SETTINGS PATCH
+Target repository: afwaste2wealth-code/af-greenroots-farms
+IMPORTANT: Apply ONLY to this farm repository. Do not change afwaste2wealth-app.
+
+I verified the current app.js. It uses VERSION=1 and the local data reader requires an exact version match.
+DO NOT change VERSION=1 to 1.1, because that could make existing locally stored farm data fail to load.
+
+1) Edit app.js in GitHub:
+- Open https://github.com/afwaste2wealth-code/af-greenroots-farms/blob/main/app.js
+- Click the pencil (Edit).
+- Near the top, immediately after the first line (()=>{'use strict';), insert:
+
+let deferredInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;});
+const isAppInstalled=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+
+- Find the line beginning function settingsView(){ and replace that ENTIRE function (only that function) with:
+
+function settingsView(){return `<div class="toolbar"><div><h2>Settings & Backup</h2><div class="subtitle">Farm identity, data protection and device settings</div></div></div><div class="twocol"><section class="panel"><h3>Farm profile</h3><p><b>A&F GreenRoots Farms Ltd</b></p><p>Growing Life. Nurturing Wealth.</p><p>Workspace: <span class="pill">Local-first · Device storage</span></p><p>Farm location and legal registration details can be added in Settings as the project advances.</p><button class="btn" id="changeProfile">Change administrator name</button></section><section class="panel"><h3>Data protection</h3><p>Records are stored in this browser's local storage. Clearing browser data or losing the device may remove them.</p><div class="actions"><button class="btn primary" id="backupBtn">Download full backup</button><button class="btn" id="restoreBtn">Restore backup</button><button class="btn" id="csvBtn">Export all records CSV</button></div><p class="muted">Keep backup copies in a safe place. Restore replaces the current farm workspace records.</p></section></div><section class="panel" style="margin-top:14px"><h3>Installation & Devices</h3><p>Install GreenRoots as an app on your Windows laptop or Android phone for a separate app window and home-screen icon.</p><div class="actions"><button class="btn primary" id="installAppBtn">Install GreenRoots</button><button class="btn" id="installHelpBtn">Show installation instructions</button></div><p id="installStatus" class="muted">${isAppInstalled()?'GreenRoots is running as an installed app.':'GreenRoots is open in your browser.'}</p><div class="notice" style="margin-top:10px"><b>Windows laptop (Chrome or Edge)</b><br>1. Select Install GreenRoots above, or use the browser menu → Install this site as an app.<br>2. If Windows offers a desktop shortcut checkbox, select it. Otherwise open the Windows Start Menu, find GreenRoots, right-click it and choose Open file location; right-click the shortcut and choose Send to → Desktop (create shortcut).<br><br><b>Android phone (Chrome)</b><br>1. Open this same website in Chrome.<br>2. Tap Install GreenRoots above, or Chrome menu ⋮ → Install app / Add to Home screen.<br>3. Confirm Add or Install. The GreenRoots icon will appear on your home screen or app list.</div><p class="muted">On iPhone/iPad: open in Safari → Share → Add to Home Screen. Installation availability depends on browser support.</p></section><section class="panel" style="margin-top:14px"><h3>System status</h3><p>Application version: <b>${VERSION}.0</b></p><p>Storage namespace: <code>afGreenRoots_v1</code> (separate from A&F Wekavera factory keys)</p><p>Cloud sync: <b>Not configured</b></p><p>Multi-user accounts and server-side permissions: <b>Not configured</b></p><p>Offline use: <b>Available after the app files have been opened/installed on the device</b></p><button class="btn" id="lockBtn">Lock workspace</button></section><section class="notice" style="margin-top:14px">Security note: the optional passcode is a local convenience lock, not enterprise authentication. Do not use this version to store highly sensitive personal or financial credentials.</section>`}
+
+- Find the line beginning function bindSettings(){ and replace that ENTIRE function with:
+
+function bindSettings(){$('#installAppBtn').onclick=async()=>{if(isAppInstalled()){toast('GreenRoots is already installed on this device');return}if(deferredInstallPrompt){deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;if(choice?.outcome==='accepted'){toast('GreenRoots installation started')}else toast('Installation was not completed')}else alert('Use your browser menu to install: Chrome/Edge menu → Install this site as an app (Windows), or Chrome menu → Install app / Add to Home screen (Android).')};$('#installHelpBtn').onclick=()=>alert('Windows: use Chrome/Edge menu → Install this site as an app. Then pin GreenRoots or create a desktop shortcut from its Start Menu entry. Android: in Chrome, open menu ⋮ → Install app / Add to Home screen and confirm. iPhone/iPad: Safari → Share → Add to Home Screen.');$('#backupBtn').onclick=backup;$('#restoreBtn').onclick=()=>$('#restoreFile').click();$('#exportAll').onclick=backup;$('#csvBtn').onclick=exportCSV;$('#exportCsv')?.addEventListener('click',exportExpenses);$('#changeProfile').onclick=()=>{const n=prompt('Administrator name',profile.name);if(n?.trim()){profile.name=n.trim();localStorage.setItem(PROFILE,JSON.stringify(profile));$('#userName').textContent=profile.name;toast('Profile updated')}};$('#lockBtn').onclick=()=>{if(profile.pinHash){sessionStorage.removeItem('afGreenRootsUnlocked');location.reload()}else alert('No passcode was set. Add a local passcode by completing setup again is not available in this build; protect your device account instead.')}}
+
+2) Upload the included manifest.webmanifest, service-worker.js, greenroots-icon-192.png and greenroots-icon-512.png to the ROOT of the same farm repository, replacing the existing manifest.webmanifest and service-worker.js.
+
+3) In index.html, the existing <link rel="manifest" href="manifest.webmanifest"> is already present. No index.html change is required.
+
+4) Commit to main. Then wait for GitHub Pages to redeploy, hard-refresh the app (Ctrl+Shift+R), and check Settings & Backup.
+
+The update adds install instructions and the install prompt button. Windows may still require the user to create a desktop shortcut from the installed Start Menu app. Android installation requires confirming the browser prompt.
+
+Data warning: the app currently stores records locally per browser/device; this patch does NOT create cloud synchronisation between phone and laptop.
