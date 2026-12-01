@@ -1,10 +1,11 @@
-A&F GREENROOTS FARMS LTD — CLOUD-READY UPDATE v1.4
+A&F GREENROOTS FARMS LTD — CLOUD-READY UPDATE v1.4.1
 =================================================
 
 This is a corrected replacement package for the GreenRoots farm application.
-It includes a safer JavaScript startup (missing optional page elements no longer
-crash the app) and a rewritten service worker that clones network responses only
-once before caching them.
+It includes a safer JavaScript startup, an updated service-worker cache, and a
+visible Sign Out control in the top bar and Settings & Backup. Sign Out ends the
+Supabase session on this device but preserves locally stored farm records and
+the administrator profile. Lock workspace remains a separate device passcode feature.
 
 FILES
 -----
@@ -67,3 +68,11 @@ SECURITY
 Use the same cloud account on both devices. Do not share your password. Do not
 paste a Supabase service-role key into GitHub or this chat. A publishable key is
 intended for browser use only when row-level security is correctly configured.
+
+SIGN OUT
+---------
+Use the Sign Out button in the top bar, or Settings & Backup > Sign Out of cloud account. This signs out of the cloud account on this device. It does not delete local farm records. To sign in again, enter the cloud email and password.
+
+
+PASSCODE RECOVERY UPDATE v1.4.2
+On the locked screen, select “Forgot device passcode? Recover access”. Confirm only if this is your trusted device. This clears only the local optional passcode hash in afGreenRootsProfile_v1; it does not clear afGreenRoots_v1 farm records or sign out of the cloud account. After deployment, refresh the site (Ctrl+F5) or close and reopen the installed app.

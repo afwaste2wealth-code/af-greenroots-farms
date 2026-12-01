@@ -40,7 +40,9 @@
   <div class="pill">A&F GREENROOTS FARMS LTD</div><h1>Welcome back</h1><p>Unlock this device's farm workspace.</p>
   <div class="field"><label>Passcode</label><input id="loginPin" type="password" placeholder="Device passcode"></div>
   <button class="btn primary" id="unlockBtn">Unlock</button>
+  <button class="btn" id="forgotPinBtn" type="button" style="margin-top:10px">Forgot device passcode? Recover access</button>
   <p id="loginError" class="muted"></p>
+  <p class="muted">Recovery removes only this device's optional passcode. It does not delete farm records or sign out of the cloud account.</p>
 </div>
 <div id="appShell" class="shell hidden">
 <aside class="sidebar" id="sidebar">
@@ -51,7 +53,7 @@
 <main class="main">
   <div class="topbar">
     <div style="display:flex;align-items:center;gap:10px"><button class="mobilemenu" id="menuBtn">☰</button><div><h1 id="pageTitle">Director Dashboard</h1><div class="subtitle" id="pageSubtitle">From construction to a productive farm</div></div></div>
-    <div class="topright"><div class="pill" id="cloudStatusBadge">Connecting to cloud…</div><div class="userpill"><b id="userName"></b><br><span id="todayLabel"></span></div><button class="btn small" id="backupTop">Backup</button></div>
+    <div class="topright"><div class="pill" id="cloudStatusBadge">Connecting to cloud…</div><div class="userpill"><b id="userName"></b><br><span id="todayLabel"></span></div><button class="btn small" id="backupTop">Backup</button><button class="btn small danger" id="signOutTop" title="Sign out of your GreenRoots cloud account">Sign Out</button></div>
   </div>
   <div id="view" class="view"></div>
   <div class="footer">A&F GreenRoots Farms Ltd · Growing Life. Nurturing Wealth.</div>
