@@ -76,3 +76,18 @@ Use the Sign Out button in the top bar, or Settings & Backup > Sign Out of cloud
 
 PASSCODE RECOVERY UPDATE v1.4.2
 On the locked screen, select “Forgot device passcode? Recover access”. Confirm only if this is your trusted device. This clears only the local optional passcode hash in afGreenRootsProfile_v1; it does not clear afGreenRoots_v1 farm records or sign out of the cloud account. After deployment, refresh the site (Ctrl+F5) or close and reopen the installed app.
+
+
+LAND COST & PAYMENT TRACKING UPDATE v1.5
+---------------------------------------
+Expenses & Payments now includes Total cost / agreed amount, Amount paid to date,
+and an automatically calculated Outstanding balance. The Phase dropdown includes
+N/A, and Expense category includes Land acquisition. Existing expense records
+remain compatible: older records without a total-cost value are treated as having
+a total cost equal to their previously recorded amount. The app prevents saving a
+payment amount greater than the total cost.
+
+For the 14-acre purchase, enter total cost UGX 245,000,000 and amount paid
+UGX 220,000,000. The app calculates UGX 25,000,000 outstanding. Keep the real
+payment date and method; do not use an assumed date. This update does not modify
+any existing saved farm records.
