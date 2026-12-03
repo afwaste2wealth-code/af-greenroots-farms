@@ -78,7 +78,7 @@ PASSCODE RECOVERY UPDATE v1.4.2
 On the locked screen, select “Forgot device passcode? Recover access”. Confirm only if this is your trusted device. This clears only the local optional passcode hash in afGreenRootsProfile_v1; it does not clear afGreenRoots_v1 farm records or sign out of the cloud account. After deployment, refresh the site (Ctrl+F5) or close and reopen the installed app.
 
 
-LAND COST & PAYMENT TRACKING UPDATE v1.5
+LAND COST & PAYMENT TRACKING UPDATE v1.6
 ---------------------------------------
 Expenses & Payments now includes Total cost / agreed amount, Amount paid to date,
 and an automatically calculated Outstanding balance. The Phase dropdown includes
@@ -91,3 +91,13 @@ For the 14-acre purchase, enter total cost UGX 245,000,000 and amount paid
 UGX 220,000,000. The app calculates UGX 25,000,000 outstanding. Keep the real
 payment date and method; do not use an assumed date. This update does not modify
 any existing saved farm records.
+
+
+Version 1.6 improvements: employee date of joining is required; employee passport photographs can be uploaded (JPG/PNG/WebP, max 1.5 MB); Salary Advances module records employee advances, recoveries and automatically calculated balances. Existing local/cloud records are preserved through a version migration.
+
+
+EMPLOYEE ADVANCE PAYMENT INTEGRATION UPDATE v1.7
+
+Version 1.7 adds Employee salary advance to the Expenses & Payments category list. Selecting it reveals an employee selector; saving the payment creates or updates the linked Salary Advances record, so the cash payment and employee balance are visible from both sections. Employee salary advances are excluded from operating expense totals to avoid classifying an employee receivable/advance as an ordinary farm operating expense. Existing staff, salary advance, land and other farm records remain in the same local/cloud data store. The service-worker cache has been incremented to v8.
+
+IMPORTANT: Deploy the complete folder to the existing GitHub Pages repository. Do not create a new Supabase project or change the DBKEY / cloud project. Back up the farm data before deployment.
