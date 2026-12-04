@@ -96,8 +96,28 @@ any existing saved farm records.
 Version 1.6 improvements: employee date of joining is required; employee passport photographs can be uploaded (JPG/PNG/WebP, max 1.5 MB); Salary Advances module records employee advances, recoveries and automatically calculated balances. Existing local/cloud records are preserved through a version migration.
 
 
-EMPLOYEE ADVANCE PAYMENT INTEGRATION UPDATE v1.7
+EMPLOYEE ADVANCE PAYMENT INTEGRATION UPDATE v1.8
 
-Version 1.7 adds Employee salary advance to the Expenses & Payments category list. Selecting it reveals an employee selector; saving the payment creates or updates the linked Salary Advances record, so the cash payment and employee balance are visible from both sections. Employee salary advances are excluded from operating expense totals to avoid classifying an employee receivable/advance as an ordinary farm operating expense. Existing staff, salary advance, land and other farm records remain in the same local/cloud data store. The service-worker cache has been incremented to v8.
+Version 1.8 adds Employee salary advance to the Expenses & Payments category list. Selecting it reveals an employee selector; saving the payment creates or updates the linked Salary Advances record, so the cash payment and employee balance are visible from both sections. Employee salary advances are excluded from operating expense totals to avoid classifying an employee receivable/advance as an ordinary farm operating expense. Existing staff, salary advance, land and other farm records remain in the same local/cloud data store. The service-worker cache has been incremented to v8.
 
 IMPORTANT: Deploy the complete folder to the existing GitHub Pages repository. Do not create a new Supabase project or change the DBKEY / cloud project. Back up the farm data before deployment.
+
+
+VERSION 1.8 HR UPDATE
+- Reorganised Staff & HR into a card-based dashboard inspired by the A&F Wekavera HR layout.
+- Removed Teams & Team Leaders and Shift & Working Hours.
+- Added daily attendance records with duplicate-day protection.
+- Added monthly employee financial statement with employee photo, joining date, attendance totals, payroll entries and salary advance balances.
+- Added payroll ledger entries with calculated net salary.
+- Existing GreenRoots data storage and cloud workspace identifiers are preserved.
+- Some HR areas (allowances, portal, roles, documents, birthdays, performance and quality/discipline) are displayed as planned sections and are not yet active.
+
+
+VERSION 1.8 HR DASHBOARD UPDATE
+- Staff & HR now opens as a card-based dashboard inspired by the A&F Wekavera HR layout.
+- Teams & Team Leaders and Shift & Working Hours are deliberately excluded.
+- Daily Attendance register supports Present, approved/unapproved absence, sick leave, annual leave, half day, rest day and public holiday. Duplicate employee/date entries are blocked.
+- Payroll Ledger stores monthly salary, allowances, absence deductions, advance recovery, other deductions, net salary and amount paid. Net salary is calculated automatically.
+- Employee Financial Statements show the employee photograph and profile, monthly attendance totals, payroll entries, advances and outstanding advance balance.
+- Existing local/cloud storage identifiers are retained; existing GreenRoots records are not intentionally cleared or migrated.
+- Allowances, performance, roles, portal, documents, birthday reminders, HR reports and quality/discipline are shown as dashboard sections but remain planned/not yet active.

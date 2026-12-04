@@ -1,4 +1,4 @@
-const CACHE='af-greenroots-farms-shell-v8';
+const CACHE='af-greenroots-farms-shell-v9';
 const FILES=['./','./index.html','./app.js','./manifest.webmanifest','./greenroots-icon.svg'];
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
