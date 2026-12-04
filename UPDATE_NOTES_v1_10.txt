@@ -1,0 +1,17 @@
+A&F GREENROOTS FARMS LTD — UPDATE v1.10
+
+Performance & Recognition (Wekavera-inspired, farm-specific)
+- Added a dedicated Performance & Recognition dashboard under Staff & HR.
+- Monthly employee ranking uses attendance, assigned-task completion, work quality and discipline.
+- Director can configure the four scoring weights and monthly employee cash prize.
+- Director/authorised management can record monthly quality and discipline assessments with comments.
+- Shows the monthly leading employee, individual score breakdown, ranking table and award history.
+- Monthly award confirmation is stored in GreenRoots records and synchronises through the existing farm cloud sync.
+- Existing GreenRoots storage namespace is preserved; no factory data or Wekavera storage keys are used.
+
+Important operating notes
+- Attendance and tasks must be recorded accurately for meaningful rankings. Task assignment must match the employee ID or employee name.
+- Quality and discipline scores are management assessments (0–100).
+- Approved prize is recorded in award history; payroll allowance entry remains a separate authorised payroll action and is not automatically posted by this update.
+- This is a performance feature update only. It does not add employee username/password authentication or change the existing cloud sign-in process.
+- JavaScript syntax and ZIP integrity checks passed. The package has not been tested against the live Supabase project or deployed GitHub Pages site. Back up current records before replacing files.

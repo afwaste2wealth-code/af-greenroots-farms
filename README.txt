@@ -121,3 +121,7 @@ VERSION 1.8 HR DASHBOARD UPDATE
 - Employee Financial Statements show the employee photograph and profile, monthly attendance totals, payroll entries, advances and outstanding advance balance.
 - Existing local/cloud storage identifiers are retained; existing GreenRoots records are not intentionally cleared or migrated.
 - Allowances, performance, roles, portal, documents, birthday reminders, HR reports and quality/discipline are shown as dashboard sections but remain planned/not yet active.
+
+
+UPDATE v1.10 — PERFORMANCE & RECOGNITION
+See UPDATE_NOTES_v1_10.txt. This adds farm-specific monthly employee ranking and awards. It preserves the existing local/cloud data namespace.

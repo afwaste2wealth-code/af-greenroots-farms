@@ -1,0 +1,17 @@
+A&F GreenRoots Farms v1.9 – Payroll and salary advance integration
+
+Changes:
+- Payroll form suggests recovery based on the selected employee's outstanding advances.
+- Suggested recovery is capped at the employee's available net pay before advance recovery; authorised users can edit the recovery amount.
+- Payroll net salary is calculated after advance recovery and other deductions.
+- On saving payroll, the recovery is allocated against the employee's oldest outstanding advances first.
+- Each affected advance's repaid and outstanding balance values are updated.
+- Each advance stores a dated repayment history linked to the payroll period.
+- Employee financial statements show repayment history.
+- Existing application storage namespace is retained to preserve existing GreenRoots records.
+
+Important operating notes:
+- Review the proposed recovery with the employee and applicable employment arrangements before saving payroll.
+- Do not enter the same advance again if it already exists from Expenses & Payments.
+- Back up farm records before deploying any application update.
+- This package has passed JavaScript syntax and ZIP integrity checks. It has not been deployed to the live website or tested against live cloud data. Test with a backup/test employee first, especially payroll editing and cloud synchronisation.
