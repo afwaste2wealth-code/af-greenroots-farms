@@ -1,0 +1,13 @@
+A&F GreenRoots Farms v1.13
+
+Expense instalment payment history
+- Expenses & Payments now includes a View history button for each expense/job.
+- History shows the original amount already paid when the expense was first recorded, followed by each instalment saved through Add payment.
+- Each entry displays date, amount, payment method, transaction reference and running remaining balance.
+- Summary shows agreed cost, total paid and current outstanding balance.
+- Existing expense records and paymentHistory data are retained; no storage namespace change.
+
+Validation
+- JavaScript syntax checked with Node.js.
+- ZIP integrity checked.
+- Not browser UI tested, not tested against live Supabase data, and not deployed to GitHub Pages.
