@@ -1,0 +1,15 @@
+A&F GREENROOTS FARMS — UPDATE v1.15
+
+Included in this package
+- Director dashboard now includes an upcoming birthday reminder panel for the next seven days.
+- Employee registration includes Date of birth so birthday reminders can be maintained.
+- Secretary dashboard provides administrative overview, quick links, daily attendance/activity counts, outstanding expense total and follow-up count.
+- Employee Dashboard entry explains the personal information intended for the employee portal and remains access-locked pending secure employee-ID authentication and Supabase row-level security.
+- Existing farm storage namespace afGreenRoots_v1 is preserved.
+- Version and service-worker cache updated to 1.15.
+
+Important limitations
+- Secretary dashboard is a role-specific view, not a complete permission enforcement layer. Existing farm-account access controls remain unchanged.
+- Employee self-service login, password activation/reset and row-level security are NOT implemented in this release. The employee dashboard intentionally does not display another employee's data.
+- Birthday reminders appear only for employees with a valid date of birth recorded.
+- Not deployed to GitHub Pages and not tested against live Supabase records. Back up data before updating.
