@@ -1,0 +1,13 @@
+A&F GREENROOTS FARMS — UPDATE v1.11
+
+Expenses & Payments: instalment payment tracking
+- Added an “Add payment” workflow for outstanding expense items.
+- Select a payee/supplier, then select the exact outstanding description/job.
+- Displays agreed total cost, previously paid amount and previous balance.
+- Enter a new payment; the app adds it to the existing paid-to-date amount and reduces the balance.
+- Prevents payment amounts above the remaining balance.
+- Stores individual payment date, amount, method and reference in payment history on the expense record.
+- Fully paid items reach zero balance and no longer appear in the outstanding-item selector.
+- Existing expense records and storage namespace are preserved.
+
+Checks: JavaScript syntax and ZIP integrity checked. This package has not been deployed to GitHub Pages or tested against live Supabase data. Back up existing farm records before replacing application files.

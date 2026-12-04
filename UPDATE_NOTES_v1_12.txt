@@ -1,0 +1,19 @@
+A&F GREENROOTS FARMS – UPDATE v1.12
+
+Salary payment tracking by calendar-day attendance
+
+- Adds an Add salary payment workflow in Staff & HR > Payroll Ledger.
+- Select an employee and payroll month; the app calculates calendar days in that month (28, 29, 30 or 31).
+- Monthly salary accrues at monthly rate / calendar days x credited days worked.
+- Present attendance counts as 1 day; Half day counts as 0.5 day. Other attendance statuses do not accrue salary in this tracker.
+- Attendance is counted only up to the selected payment date. Duplicate attendance dates count once.
+- Displays salary rate, calendar days, credited days, earned salary, previous payments and remaining balance.
+- Prevents a payment above the accrued outstanding salary.
+- Stores dated salary payments, method and reference in a separate salaryPayments record collection; includes history in Payroll Ledger and Employee Financial Statements.
+- Existing database/local-storage namespace is preserved. Existing payroll paid amounts are included as previous payments to reduce double payment risk.
+
+Important limitations:
+- This tracker calculates attendance-based basic monthly salary only. It does not automatically add allowances or deduct advances, other deductions, or payroll adjustments. Continue to manage those through the Payroll Ledger until a fully integrated payroll calculation is implemented.
+- Approved leave, sick leave, rest days and public holidays currently earn zero days in this attendance-based tracker. Confirm the farm's paid-leave policy before relying on those statuses for payroll.
+- Salary payments are saved locally and use the app's existing cloud sync mechanism; live Supabase sync and deployment have not been tested.
+- Back up farm records before installing.

@@ -125,3 +125,9 @@ VERSION 1.8 HR DASHBOARD UPDATE
 
 UPDATE v1.10 — PERFORMANCE & RECOGNITION
 See UPDATE_NOTES_v1_10.txt. This adds farm-specific monthly employee ranking and awards. It preserves the existing local/cloud data namespace.
+
+
+UPDATE v1.11: Expenses & Payments now includes an Add payment workflow for paying down a selected person/supplier and exact description. It tracks instalments and updates the remaining balance. See UPDATE_NOTES_v1_11.txt.
+
+
+UPDATE v1.12: Adds calendar-day attendance-based salary accrual and incremental salary payment history. See UPDATE_NOTES_v1_12.txt for calculation rules and limitations.
