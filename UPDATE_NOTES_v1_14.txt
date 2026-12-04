@@ -1,0 +1,13 @@
+A&F GreenRoots Farms v1.14
+
+Expense instalment history detail enhancement
+- Every new instalment now has a Notes / comments field.
+- Payment history displays each instalment as a separate row with its date, amount, payment method, receipt/transaction reference, notes/comments, and running balance after payment.
+- Existing instalment records are retained. Older entries without notes display a dash.
+- Original amount already paid at the time the expense was first recorded remains shown as the initial payment entry.
+- Existing storage namespace is preserved.
+
+Validation
+- JavaScript syntax checked with Node.js.
+- ZIP integrity checked.
+- Not browser UI tested, not tested against live Supabase data, and not deployed to GitHub Pages.
