@@ -1,0 +1,20 @@
+A&F GreenRoots Farms v1.16
+
+Expense instalment correction:
+- Payment history now includes an Edit action for each recorded instalment.
+- The editor allows correction of payment date, amount, method, reference and notes/comments.
+- On save, the expense total-paid amount and outstanding balance are recalculated from the opening payment plus all instalments.
+- Corrections that would make total payments exceed the agreed cost are rejected.
+- Each correction is added to the local audit log and synchronised through the existing save mechanism.
+- The original opening payment remains editable through the main expense record's Edit action.
+
+Compatibility:
+- Preserves the existing local storage/database namespace and farm records.
+- Service worker cache version bumped to v16.
+
+Checks:
+- JavaScript syntax check and ZIP integrity check passed.
+- Not deployed to GitHub Pages and not tested against live Supabase data.
+
+Access note:
+- The current app still has an administrator/local-profile model rather than complete role-based security. The instalment Edit action is exposed in the administrator workspace; secure Director-only enforcement requires the pending roles/permissions implementation.
