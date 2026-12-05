@@ -1,0 +1,14 @@
+A&F GREENROOTS FARMS v1.18 — ORIGINAL PAYMENT EDIT FIX
+
+Fix:
+- Replaced the non-clickable "Edit original record" text in expense payment history with a visible "Edit original" button for Director/admin users.
+- The button opens an edit form for the original payment date, amount, method, reference and notes/comments.
+- Saving recalculates total paid and outstanding balance while preserving all later instalments.
+- Validation prevents the corrected original payment plus instalments from exceeding the agreed total cost.
+- Existing records without a separate originalPayment object are supported: the opening payment is derived as total paid minus recorded instalments.
+- Existing GreenRoots storage namespace is preserved; service worker cache bumped to v18.
+
+Validation:
+- app.js passed node --check.
+- ZIP integrity check passed.
+- Not deployed to GitHub Pages and not tested against live Supabase data.
