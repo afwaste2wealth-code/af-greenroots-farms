@@ -1,0 +1,20 @@
+A&F GREENROOTS FARMS v1.17 — SMS NOTIFICATION FOUNDATION
+
+Included:
+- SMS recipient preference defaults to ALL: employees, suppliers and clients.
+- Employee phone numbers are taken from Staff & HR employee profiles.
+- Supplier phone numbers are taken from Suppliers & Purchases profiles.
+- Sales & Income now includes a Customer phone (SMS) field.
+- When an employee salary payment, an expense instalment to a matched employee/supplier, or a sales/customer transaction is recorded, a notification record is added to the SMS outbox when a phone number is available.
+- Settings & Backup includes an SMS Notifications panel showing provider connection status and recent queued notifications.
+- SMS outbox records use the existing GreenRoots records/cloud-sync mechanism and existing storage namespace.
+
+IMPORTANT DELIVERY LIMITATION:
+This release queues SMS notifications; it does NOT transmit SMS messages yet. No SMS gateway provider is connected. Actual delivery requires selecting/creating an SMS provider account and configuring a secure server-side gateway (for example a Supabase Edge Function) with credentials stored as server secrets. Do not put provider API secrets in app.js or browser storage. Until that backend is configured, queued messages show "Awaiting SMS gateway setup".
+
+Phone number format:
+Use Uganda international format, e.g. +2567XXXXXXXX.
+
+Validation:
+JavaScript syntax check and ZIP integrity check passed. Not deployed to GitHub Pages and not tested against live Supabase data.
+Existing DBKEY afGreenRoots_v1 is preserved.
