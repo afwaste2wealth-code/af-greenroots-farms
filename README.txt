@@ -127,13 +127,5 @@ UPDATE v1.10 — PERFORMANCE & RECOGNITION
 See UPDATE_NOTES_v1_10.txt. This adds farm-specific monthly employee ranking and awards. It preserves the existing local/cloud data namespace.
 
 
-UPDATE v1.11: Expenses & Payments now includes an Add payment workflow for paying down a selected person/supplier and exact description. It tracks instalments and updates the remaining balance. See UPDATE_NOTES_v1_11.txt.
-
-
-UPDATE v1.12: Adds calendar-day attendance-based salary accrual and incremental salary payment history. See UPDATE_NOTES_v1_12.txt for calculation rules and limitations.
-
-VERSION 1.17 SMS NOTIFICATION FOUNDATION
-Phone numbers are stored on employee and supplier records; customer phone numbers can be entered in Sales & Income. Payment events queue SMS notifications for all three groups. Actual SMS delivery is not active until an SMS gateway is connected securely on the server side. See UPDATE_NOTES_v1_17.txt.
-
-VERSION 1.18 — ORIGINAL PAYMENT EDIT FIX
-The payment history now provides a clickable Edit original button for the initial payment. It edits the date, amount, method, reference and comments and recalculates the total paid and outstanding balance while preserving later instalments. See UPDATE_NOTES_v1_18.txt.
+UPDATE v1.11 — REPORTS & PERFORMANCE
+Expanded Reports & Performance with farm-wide overview, financial, HR, asset, livestock, dairy, poultry, crop, veterinary, supplier and project reports. Includes date/employee filters, print and CSV export. See UPDATE_NOTES_v1_11.txt. Existing storage namespace is preserved.
