@@ -1,0 +1,44 @@
+A&F GREENROOTS FARMS v1.19 — ACCOUNTS & REPORTS WORKSPACE
+
+New reporting workspace based on the supplied A&F Wekavera Accounts & Reports dashboard reference.
+
+Available reports (built from existing GreenRoots records):
+- Farm Accounts Overview
+- Cash Book
+- Bank & Mobile Money Book
+- Income Register
+- Purchases & Expense Register
+- Supplier / Creditors Ledger
+- Payroll Ledger
+- Employee Advances Ledger
+- Fixed Asset Register (from Equipment & Assets records)
+- Stock / Inventory Ledger
+- Income & Expenditure Summary (management view)
+- Cash Flow Statement (cash basis)
+- Farm Activity Summary
+- Farm Development & Construction
+- Farm Production Register
+
+Reporting controls:
+- Select a report and date range.
+- Generate, print, and export tabular report data to CSV.
+- Full backup remains available.
+- Print layout hides navigation and report controls.
+
+Accounting limitations disclosed in the application:
+- This version does not yet implement a complete double-entry general ledger, chart of accounts, journal posting, opening balances, depreciation, full balance sheet, trial balance, bank reconciliation, accrual accounting or audited financial statements.
+- Cash Book and Bank & Mobile Money Book include only transactions marked Cash, Bank or Mobile Money. Credit and Other methods are not treated as cash receipts/payments.
+- Fixed Asset Register uses records entered in Equipment & Assets; do not assume an expense entry automatically creates an asset register record.
+- Reports use the records currently saved in the farm workspace and selected date range.
+
+Compatibility and preservation:
+- Application version: 1.19
+- Existing local storage namespace retained: afGreenRoots_v1
+- Existing profile namespace retained: afGreenRootsProfile_v1
+- Supabase project and farm_records sync structure retained.
+- Service worker cache bumped to v19.
+
+Validation performed:
+- JavaScript syntax check (node --check).
+- ZIP archive integrity check.
+- Not deployed to GitHub Pages. Not browser-tested on all devices and not reconciled against live Supabase records.

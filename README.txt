@@ -127,5 +127,43 @@ UPDATE v1.10 — PERFORMANCE & RECOGNITION
 See UPDATE_NOTES_v1_10.txt. This adds farm-specific monthly employee ranking and awards. It preserves the existing local/cloud data namespace.
 
 
-UPDATE v1.11 — REPORTS & PERFORMANCE
-Expanded Reports & Performance with farm-wide overview, financial, HR, asset, livestock, dairy, poultry, crop, veterinary, supplier and project reports. Includes date/employee filters, print and CSV export. See UPDATE_NOTES_v1_11.txt. Existing storage namespace is preserved.
+UPDATE v1.11: Expenses & Payments now includes an Add payment workflow for paying down a selected person/supplier and exact description. It tracks instalments and updates the remaining balance. See UPDATE_NOTES_v1_11.txt.
+
+
+UPDATE v1.12: Adds calendar-day attendance-based salary accrual and incremental salary payment history. See UPDATE_NOTES_v1_12.txt for calculation rules and limitations.
+
+VERSION 1.17 SMS NOTIFICATION FOUNDATION
+Phone numbers are stored on employee and supplier records; customer phone numbers can be entered in Sales & Income. Payment events queue SMS notifications for all three groups. Actual SMS delivery is not active until an SMS gateway is connected securely on the server side. See UPDATE_NOTES_v1_17.txt.
+
+VERSION 1.18 — ORIGINAL PAYMENT EDIT FIX
+The payment history now provides a clickable Edit original button for the initial payment. It edits the date, amount, method, reference and comments and recalculates the total paid and outstanding balance while preserving later instalments. See UPDATE_NOTES_v1_18.txt.
+
+
+VERSION 1.19 — ACCOUNTS & REPORTS WORKSPACE
+Adds date-filtered operational Books of Accounts, Ledgers, farm reports, management financial summaries, print and CSV export based on existing GreenRoots records. Read UPDATE_NOTES_v1_19.txt for available reports and important accounting limitations.
+
+VERSION 2.0 - DOUBLE-ENTRY ACCOUNTING (7 DEC 2026)
+--------------------------------------------------
+This update adds a starter Chart of Accounts, a double-entry journal register,
+account-level General Ledger, Trial Balance, management Profit & Loss, Balance
+Sheet and journal-based cash movement report. Journal posting is blocked unless
+there are at least two non-zero lines and total debits equal total credits.
+
+IMPORTANT ACCOUNTING MIGRATION SAFEGUARD
+Existing farm operational records (sales, expenses, supplier payment histories,
+payroll, advances and fixed assets) are preserved in their existing registers.
+They are NOT automatically posted into the new general ledger. This is deliberate:
+those records need review and mapping so that original purchases and later instalments
+are not double-counted. Enter a single agreed opening-balance journal as at the chosen
+cut-off date, then migrate historical transactions only after reviewing each record.
+
+The financial statements are management reports based on posted journal entries.
+They are not audited or statutory statements. Depreciation, bank reconciliation,
+customer/supplier subledgers, automatic postings from legacy modules, and a reviewed
+historical migration are not yet complete. Do not rely on these statements for filing,
+tax or lending until the accounts have been reconciled and reviewed by an accountant.
+
+To start: open Accounts & General Ledger, review the chart of accounts, then use
+New journal entry to enter opening balances. Debits must equal credits. Use Reports
+to select Trial Balance, General Ledger, Profit & Loss, Balance Sheet or Cash Flow.
+Keep a full backup before first use.

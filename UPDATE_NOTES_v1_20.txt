@@ -1,0 +1,11 @@
+A&F GreenRoots Farms v1.20 – Fixed Asset Register update
+
+- Adds dedicated Land asset class alongside buildings, vehicles, machinery and equipment.
+- Adds land area, title/ownership status, total purchase value, amount paid and outstanding purchase balance fields.
+- Reworks the Fixed Asset Register report into Land & Property and Other Fixed Assets sections, with value, paid and outstanding summaries.
+- Land is treated as a non-current asset; purchase settlement is tracked separately from asset value. Land depreciation is not calculated.
+- Existing records and storage namespace afGreenRoots_v1 are preserved. No land or vehicle records are auto-created, to avoid duplicate or incomplete entries.
+- To enter the farm land: add a fixed asset named “14 acres – A&F GreenRoots Farms”, class Land, total value UGX 245,000,000, paid UGX 220,000,000, outstanding UGX 25,000,000, title status Title pending. Enter purchase date and seller details from the agreement.
+- To enter the tuku-tuku: add a fixed asset named “Tuku-tuku three-wheeler”, class Vehicle, total purchase cost UGX 13,500,000. Enter amount paid and purchase date according to the receipt.
+
+Validation: JavaScript syntax and ZIP integrity checks should be run before release. This package has not been deployed or tested against live Supabase records.

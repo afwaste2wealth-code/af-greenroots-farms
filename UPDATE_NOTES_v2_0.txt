@@ -1,0 +1,23 @@
+A&F GREENROOTS FARMS LTD - UPDATE v2.0
+Date: 7 December 2026
+
+Added:
+- Chart of Accounts with standard farm asset, liability, equity, income and expense accounts.
+- Double-entry journal entry form with debit/credit validation.
+- Posted journal register with references and descriptions.
+- General Ledger report.
+- Trial Balance report.
+- Management Profit & Loss report.
+- Management Balance Sheet with balance-check calculation.
+- Journal-based cash/bank/mobile-money movement report.
+- Accounting backup export.
+- Accounts & General Ledger navigation entry.
+- Preserved existing local storage namespace and legacy farm records.
+
+Important limitations:
+- Existing legacy sales, expenses, supplier instalments, payroll, advances and assets are not auto-posted. A reviewed migration is needed to prevent duplicate postings.
+- Opening balances must be entered once as a balanced journal at an agreed cut-off date.
+- No automatic depreciation schedule or journal posting yet.
+- No automated bank reconciliation or fully linked customer/supplier subsidiary ledgers yet.
+- Financial statements are management reports based on posted journals, not audited/statutory accounts.
+- This package has passed JavaScript syntax and archive checks only; it has not been browser-tested or tested against the live Supabase workspace, and is not deployed.
