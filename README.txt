@@ -167,3 +167,24 @@ To start: open Accounts & General Ledger, review the chart of accounts, then use
 New journal entry to enter opening balances. Debits must equal credits. Use Reports
 to select Trial Balance, General Ledger, Profit & Loss, Balance Sheet or Cash Flow.
 Keep a full backup before first use.
+
+UPDATE v2.02 — PERSONAL INVESTMENT PORTFOLIO
+-------------------------------------------
+This update adds a separate Personal Investments page for the director's
+personal Absa Invest Plus holding. The opening record is preloaded from the
+provided November 2026 statement and account screenshots:
+- UGX 5,000,000 deposit on 14 November 2026
+- UGX 15,000,000 deposit on 27 November 2026
+- UGX 38,596.77 interest credit on 30 November 2026
+- Valuation UGX 20,038,596.77 as at 3 December 2026
+- 20,038,596.7658 units; annual yield 12.12036%
+
+PRIVACY LIMITATION: Personal investment information is stored locally on each
+device and deliberately excluded from shared farm cloud sync and company
+accounting. It does not synchronise between phone and laptop in this update.
+Use the page's Export personal record button to keep a backup. Do not treat
+this local-only storage as a substitute for a secure personal cloud vault.
+
+To update, extract this ZIP and replace the application files at the root of
+the existing GitHub Pages repository. Preserve existing browser storage; do
+not clear site data or uninstall the app. After deployment, refresh the app.

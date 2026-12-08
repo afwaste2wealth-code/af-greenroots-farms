@@ -1,0 +1,12 @@
+A&F GREENROOTS FARMS LTD - UPDATE v2.02
+Date: 8 December 2026
+
+Adds a separate Personal Investment Portfolio for Alex's Absa Invest Plus account.
+- Seeds the two confirmed deposits: UGX 5,000,000 on 14 Nov 2026 and UGX 15,000,000 on 27 Nov 2026.
+- Records the statement interest credit of UGX 38,596.77 on 30 Nov 2026.
+- Opening valuation: UGX 20,038,596.77 as at 3 Dec 2026; units 20,038,596.7658; annual yield 12.12036%.
+- Retains the separate UGX 20,037.58 interest figure shown in account details for later reconciliation.
+- Allows manual transaction and valuation updates, history and export backup.
+- Personal portfolio is stored locally and deliberately excluded from shared farm cloud sync and company accounting. It does not sync between devices in this build.
+
+Testing: JavaScript syntax and ZIP integrity checks required. Browser and live multi-device tests are not yet performed.
