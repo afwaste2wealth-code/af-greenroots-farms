@@ -1,0 +1,11 @@
+A&F GREENROOTS FARMS LTD - UPDATE v2.01
+Date: 8 December 2026
+
+Fix: Expenses & Payments now use a deterministic shared ordering on every device.
+- Newest transaction date first.
+- Same-date entries use stable timestamp/text/record-ID tie-breakers.
+- Search results use the same ordering as the full list.
+- Sorting is display-only and does not alter, delete, or rewrite saved records.
+- Existing local database key and Supabase schema are unchanged.
+
+Testing: JavaScript syntax and ZIP integrity checks passed. Live multi-device sync and browser testing are still required.
