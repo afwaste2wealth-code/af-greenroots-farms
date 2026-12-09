@@ -1,0 +1,28 @@
+A&F GREENROOTS FARMS LTD
+VERSION HISTORY
+
+Version: 2.03 UPDATE
+Date: 09 December 2026
+Base source: app (83).js + matching index.html supplied in this conversation.
+
+Changes in this package
+- Renamed employee pay-rate field to one Monthly salary / allowance field; existing records using the older monthlyAllowance field remain readable.
+- Added a Manager/Director discipline checklist with employee, department-linked profile, employee ID, month/date, assessor, Yes/No items, remarks and saved assessment history. Attendance remains separately scored to avoid duplicate checklist weighting.
+- Discipline checklist scores feed the 15% discipline component of performance scoring.
+- Director enters the monthly award amount at approval time; approved award is written as a separate allowance earning line in the payroll ledger.
+- Version labels updated to v2.03.
+
+Testing status
+- JavaScript syntax check: to be run for this package build.
+- ZIP integrity: to be run for this package build.
+- Browser/device UI test: NOT performed in this environment.
+- Supabase live sync test: NOT performed.
+- GitHub Pages deployment: NOT performed.
+
+Important outstanding scope
+- Automatic carry-forward of overpaid employee amounts as a single unified salary debt is not fully implemented in this update. Existing Salary Advances and payroll recovery remain separate records; use the advances ledger and payroll recovery controls until that unified debt workflow is completed and reconciled.
+- Employee portal authentication/row-level security remains incomplete and is not enabled by this package.
+- Do not treat this as a production accounting release.
+
+Installation
+Replace the current app.js and index.html together with the files in this package. Preserve the existing Supabase configuration, storage keys and farm records. Take a full backup before updating.
