@@ -44,15 +44,17 @@ const rows=k=>Array.isArray(db.records[k])?db.records[k]:[];
 // Stable cross-device ordering: newest business date first, then deterministic
 // tie-breakers so devices never depend on their local insertion order.
 const orderedRows=(k,list=rows(k))=>{
- if(k!=='expenses')return list;
+ if(!['expenses','advances'].includes(k))return list;
  return list.slice().sort((a,b)=>{
+  // Newest transaction date first; within a date, most recently updated first.
   const ad=String(a.date||''),bd=String(b.date||'');
   if(ad!==bd)return bd.localeCompare(ad);
-  const at=String(a.createdAt||a.updatedAt||''),bt=String(b.createdAt||b.updatedAt||'');
+  const at=String(a.updatedAt||a.createdAt||''),bt=String(b.updatedAt||b.createdAt||'');
   if(at!==bt)return bt.localeCompare(at);
-  const ax=[a.description,a.category,a.payee,a.id].map(v=>String(v||'')).join('|');
-  const bx=[b.description,b.category,b.payee,b.id].map(v=>String(v||'')).join('|');
-  return ax.localeCompare(bx);
+  // Stable fallback for older records that do not have timestamps.
+  const ax=[a.employee||a.employeeId,a.reason,a.amount,a.id].map(v=>String(v||'')).join('|');
+  const bx=[b.employee||b.employeeId,b.reason,b.amount,b.id].map(v=>String(v||'')).join('|');
+  return bx.localeCompare(ax);
  });
 };
 const put=(k,v)=>{db.records[k]=v;save()};
@@ -84,7 +86,7 @@ ${birthdayPanel()}
 <section class="notice" style="margin-top:14px">This dashboard shows only information entered into this device's farm records. Blank or zero values mean no records have been entered; they do not mean the farm has no animals, facilities or activity.</section>`;
 }
 function tableFor(key,list=rows(key)){const s=schemas[key];if(!s)return '';if(!list.length)return `<div class="empty"><b>No records yet</b>Use “Add record” to enter the first ${esc(s.title.toLowerCase())} record.</div>`;
-return `<div class="tablewrap"><table><thead><tr>${key==='employees'?'<th>Photo</th>':''}${s.cols.map(c=>`<th>${esc(s.fields.find(f=>f[0]===c)?.[1]||c)}</th>`).join('')}${key==='expenses'?'<th>Payment history</th>':''}${key==='advances'?'<th>Current month balance</th>':''}<th>Actions</th></tr></thead><tbody>${list.map(r=>`<tr>${key==='employees'?`<td>${r.photo?`<img src="${r.photo}" alt="Employee" style="width:38px;height:38px;object-fit:cover;border-radius:50%">`:'—'}</td>`:''}${s.cols.map(c=>{let v=r[c]??'';if(['advances','attendance','payroll'].includes(key)&&c==='employeeId')v=r.employee||rows('employees').find(e=>e.id===r.employeeId)?.employee||'Employee record unavailable';if(c==='amount'||c==='repaid'||c==='balance'||c==='budget'||c==='spent'||c==='cost'||c==='income'||c==='sales'||c==='purchaseCost')v=v===''?'':money(v);if(c==='status'||c==='outcome')return `<td><span class="status ${esc(String(v).toLowerCase().replaceAll(' ','-'))}">${esc(v)}</span></td>`;return `<td>${esc(v)}</td>`}).join('')}${key==='expenses'?`<td><button class="btn small" data-history="${esc(r.id)}">View history (${(r.paymentHistory||[]).length+(Number(r.amount||0)>0?1:0)})</button></td>`:''}${key==='advances'?(()=>{const empId=r.employeeId||rows('employees').find(e=>e.employee===r.employee)?.id;const per=String(r.date||'').slice(0,7);const bal=empId&&/^\d{4}-\d{2}$/.test(per)?employeeMonthLedger(empId,per).balance:null;return `<td><b>${bal===null?'—':money(bal)}</b><div class="muted" style="font-size:11px">${esc(per||'No month')}</div></td>`})():''}<td><button class="btn small" data-edit="${esc(r.id)}">Edit</button> <button class="btn small danger" data-del="${esc(r.id)}">Delete</button></td></tr>`).join('')}</tbody></table></div>`}
+return `<div class="tablewrap"><table><thead><tr>${key==='employees'?'<th>Photo</th>':''}${s.cols.map(c=>`<th>${esc(s.fields.find(f=>f[0]===c)?.[1]||c)}</th>`).join('')}${key==='expenses'?'<th>Payment history</th>':''}${key==='advances'?'<th>Current month balance</th><th>Last updated</th>':''}<th>Actions</th></tr></thead><tbody>${list.map(r=>`<tr>${key==='employees'?`<td>${r.photo?`<img src="${r.photo}" alt="Employee" style="width:38px;height:38px;object-fit:cover;border-radius:50%">`:'—'}</td>`:''}${s.cols.map(c=>{let v=r[c]??'';if(['advances','attendance','payroll'].includes(key)&&c==='employeeId')v=r.employee||rows('employees').find(e=>e.id===r.employeeId)?.employee||'Employee record unavailable';if(c==='amount'||c==='repaid'||c==='balance'||c==='budget'||c==='spent'||c==='cost'||c==='income'||c==='sales'||c==='purchaseCost')v=v===''?'':money(v);if(c==='status'||c==='outcome')return `<td><span class="status ${esc(String(v).toLowerCase().replaceAll(' ','-'))}">${esc(v)}</span></td>`;return `<td>${esc(v)}</td>`}).join('')}${key==='expenses'?`<td><button class="btn small" data-history="${esc(r.id)}">View history (${(r.paymentHistory||[]).length+(Number(r.amount||0)>0?1:0)})</button></td>`:''}${key==='advances'?(()=>{const empId=r.employeeId||rows('employees').find(e=>e.employee===r.employee)?.id;const per=String(r.date||'').slice(0,7);const bal=empId&&/^\d{4}-\d{2}$/.test(per)?employeeMonthLedger(empId,per).balance:null;const stamp=r.updatedAt||r.createdAt||'';const shown=stamp?new Date(stamp).toLocaleString('en-UG',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:true}):'Not recorded';return `<td><b>${bal===null?'—':money(bal)}</b><div class="muted" style="font-size:11px">${esc(per||'No month')}</div></td><td>${esc(shown)}</td>`})():''}<td><button class="btn small" data-edit="${esc(r.id)}">Edit</button> <button class="btn small danger" data-del="${esc(r.id)}">Delete</button></td></tr>`).join('')}</tbody></table></div>`}
 
 function salaryAccrual(employeeId,period,throughDate){
  const emp=rows('employees').find(e=>String(e.id)===String(employeeId));if(!emp)return {employee:null,rate:0,daysInMonth:0,daysWorked:0,earned:0};

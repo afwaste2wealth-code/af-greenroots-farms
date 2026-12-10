@@ -8,3 +8,6 @@ A&F GREENROOTS FARMS v2.06 — INSTALLATION
 6. Click Add record, select an employee, and review the balance preview before entering/saving a payment. Change the date to view another month's balance. The projected balance updates as you enter an amount.
 
 The preview uses the current month-ledger calculation. Negative balances are shown as debt. This update does not constitute a full reconciliation of legacy payroll recovery records. The package has not been deployed to GitHub Pages or live-tested against Supabase or multiple devices.
+
+
+v2.07 sorting update: Back up your data, then replace app.js and index.html together. Do not clear browser storage. Employee Payments & Advances is displayed newest-date-first; within the same date, the most recently updated record appears first.

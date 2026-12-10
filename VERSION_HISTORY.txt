@@ -15,3 +15,11 @@ Validation performed:
 Limitations:
 - This is a UI preview enhancement based on the application's current employeeMonthLedger calculation. It does not resolve all legacy payroll/recovery migration issues.
 - No live browser interaction, Supabase sync, multi-device test, or GitHub Pages deployment was performed.
+
+
+v2.07 — Employee Payments & Advances sorting
+- Employee payment/advance records now sort newest payment date first.
+- Records on the same date sort by most recently updated timestamp, then created timestamp.
+- Added a Last updated column to make the timestamp used for ordering visible.
+- Older records without timestamps remain visible and use a stable fallback order.
+- Existing storage keys and records are preserved; no data migration is required.
