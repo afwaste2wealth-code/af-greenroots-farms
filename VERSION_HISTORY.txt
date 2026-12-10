@@ -1,3 +1,12 @@
+A&F GREENROOTS FARMS — VERSION HISTORY
+
+Version 2.12 — Date & Time Display Preferences
+- Added date format choices: DD/MM/YYYY, MM/DD/YYYY and YYYY-MM-DD.
+- Added 12-hour (AM/PM) and 24-hour time display choices.
+- Preferences are saved in the farm workspace and applied to date values in record tables, attendance history and displayed timestamps.
+- Full backup includes display preferences; restore reapplies them. Older backups without these preferences continue to restore with defaults.
+- Kept the existing farm data storage namespace to preserve current records.
+
 A&F GREENROOTS FARMS — VERSION 2.06
 
 Employee Payments & Advances: live balance preview
@@ -48,3 +57,10 @@ v2.10 — Employee attendance history and printing
 v2.11 — Employee photo on attendance history
 - Attendance history now displays the selected employee's saved HR profile photograph.
 - The printable attendance report includes the same photograph; employees without a saved photo show no image placeholder.
+
+
+Version 2.13 – Display appearance options
+- Added Farm Green, Clean Light, Dark Mode, Warm Sand and Ocean Blue themes.
+- Added Small, Normal and Large text size options.
+- Appearance preferences save with display settings and are included in full backup/restore.
+- Existing date and time format options retained.

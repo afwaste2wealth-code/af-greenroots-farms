@@ -1,25 +1,12 @@
-A&F GREENROOTS FARMS v2.06 — INSTALLATION
+A&F GREENROOTS FARMS — VERSION 2.12
 
-1. Download and extract this ZIP.
-2. Back up your existing farm records using Settings & Backup.
-3. Replace app.js and index.html together in your existing hosting location.
-4. Keep the same Supabase project, browser storage and farm workspace. Do NOT clear browser storage or create a new workspace.
-5. Reload the application and open Business Management > Salary Advances (Employee Payments & Advances).
-6. Click Add record, select an employee, and review the balance preview before entering/saving a payment. Change the date to view another month's balance. The projected balance updates as you enter an amount.
+1. Back up your current farm data before updating.
+2. Replace the existing app.js and index.html with the files in this release. Keep them together in the same application folder.
+3. Do not clear browser storage or uninstall the existing app as part of this update.
+4. Open GreenRoots and go to Settings & Backup > Display preferences.
+5. Select your preferred date and time formats. Changes save automatically.
+6. Download a fresh full backup after updating. Display preferences are included in future full backups and restored with them.
 
-The preview uses the current month-ledger calculation. Negative balances are shown as debt. This update does not constitute a full reconciliation of legacy payroll recovery records. The package has not been deployed to GitHub Pages or live-tested against Supabase or multiple devices.
+This package passed JavaScript syntax validation and ZIP integrity checks. It has not been browser-tested against your live Supabase workspace in this environment.
 
-
-v2.07 sorting update: Back up your data, then replace app.js and index.html together. Do not clear browser storage. Employee Payments & Advances is displayed newest-date-first; within the same date, the most recently updated record appears first.
-
-
-v2.08 deletion fix: Back up first, then replace app.js and index.html together. Do not clear browser storage. In Salary Advances, use Delete on the exact transaction row for 10/12/2026 belonging to Nalukeera Judith, then confirm. Allow cloud sync to complete.
-
-
-v2.09 employee ID update: Back up your records, then replace app.js and index.html together. Do not clear browser storage. When adding a new employee, the Employee ID is generated automatically as the next unused EMP### value. Existing employee IDs remain unchanged.
-
-
-v2.10 attendance history: Back up your records, then replace app.js and index.html together. Do not clear browser storage. Open Staff & HR > Attendance, select an employee, optionally set a date range, choose View history, then Print attendance history. Allow pop-ups for the print window.
-
-
-v2.11 photo update: Replace app.js and index.html together after backing up. The attendance history uses the photograph already saved in the employee HR profile; no new photo upload or data migration is needed. If no photograph is saved, add one under Employee Accounts.
+Version 2.13: Settings & Backup > Display preferences now includes background/colour themes and text size, alongside date and time formats. Preferences are saved and included in full backup/restore.
