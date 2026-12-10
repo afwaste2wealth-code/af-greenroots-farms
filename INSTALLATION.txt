@@ -17,3 +17,9 @@ v2.08 deletion fix: Back up first, then replace app.js and index.html together. 
 
 
 v2.09 employee ID update: Back up your records, then replace app.js and index.html together. Do not clear browser storage. When adding a new employee, the Employee ID is generated automatically as the next unused EMP### value. Existing employee IDs remain unchanged.
+
+
+v2.10 attendance history: Back up your records, then replace app.js and index.html together. Do not clear browser storage. Open Staff & HR > Attendance, select an employee, optionally set a date range, choose View history, then Print attendance history. Allow pop-ups for the print window.
+
+
+v2.11 photo update: Replace app.js and index.html together after backing up. The attendance history uses the photograph already saved in the employee HR profile; no new photo upload or data migration is needed. If no photograph is saved, add one under Employee Accounts.

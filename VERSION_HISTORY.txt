@@ -35,3 +35,16 @@ v2.09 — Automatic employee IDs
 - New employee records receive the next available EMP### code automatically, starting at EMP001.
 - Existing employee IDs are preserved; the generator scans existing IDs and uses the next unused number.
 - Employee ID field is read-only in the new employee form and revalidated when saving.
+
+
+v2.10 — Employee attendance history and printing
+- Added an employee selector to the Attendance module.
+- Added optional From and To date filters for an employee's attendance history.
+- Displays attendance date, status, credited days and remarks, plus total entries and credited days.
+- Added a print-friendly attendance report with employee name, employee ID, period and sign-off lines.
+- Existing attendance records and storage keys are preserved; no migration required.
+
+
+v2.11 — Employee photo on attendance history
+- Attendance history now displays the selected employee's saved HR profile photograph.
+- The printable attendance report includes the same photograph; employees without a saved photo show no image placeholder.
