@@ -1,28 +1,19 @@
-A&F GREENROOTS FARMS LTD
-VERSION HISTORY
+A&F GREENROOTS FARMS LTD — VERSION 2.04 UPDATE
 
-Version: 2.03 UPDATE
-Date: 09 December 2026
-Base source: app (83).js + matching index.html supplied in this conversation.
+Included in this update
+- Preserves the existing application identity and local storage keys: AF_GREENROOTS_FARMS / afGreenRoots_v1 / afGreenRootsProfile_v1 / afGreenRootsPersonalPortfolio_v1.
+- Monthly allowance accrual uses each employee's monthlyAllowance, with legacy rate fallback where monthlyAllowance is blank.
+- Calendar-day denominator is used; Present = 1, Half day = 0.5, all other attendance statuses = 0.
+- Duplicate attendance dates are collapsed to one entry, using the latest saved record where timestamps are available.
+- Salary payment entry now displays advances, prior debt and the calculated month balance; it no longer blocks an overpayment, allowing debt to roll into subsequent months.
+- Approved monthly performance awards are included in the employee month calculation.
+- Employee statement and director dashboard show the updated month calculation and outstanding month-end balances.
+- Advances form no longer asks for recovered amounts or repayment arrangements. Existing legacy recovery fields are not erased from stored records.
+- Employee table now displays Monthly allowance.
 
-Changes in this package
-- Renamed employee pay-rate field to one Monthly salary / allowance field; existing records using the older monthlyAllowance field remain readable.
-- Added a Manager/Director discipline checklist with employee, department-linked profile, employee ID, month/date, assessor, Yes/No items, remarks and saved assessment history. Attendance remains separately scored to avoid duplicate checklist weighting.
-- Discipline checklist scores feed the 15% discipline component of performance scoring.
-- Director enters the monthly award amount at approval time; approved award is written as a separate allowance earning line in the payroll ledger.
-- Version labels updated to v2.03.
-
-Testing status
-- JavaScript syntax check: to be run for this package build.
-- ZIP integrity: to be run for this package build.
-- Browser/device UI test: NOT performed in this environment.
-- Supabase live sync test: NOT performed.
-- GitHub Pages deployment: NOT performed.
-
-Important outstanding scope
-- Automatic carry-forward of overpaid employee amounts as a single unified salary debt is not fully implemented in this update. Existing Salary Advances and payroll recovery remain separate records; use the advances ledger and payroll recovery controls until that unified debt workflow is completed and reconciled.
-- Employee portal authentication/row-level security remains incomplete and is not enabled by this package.
-- Do not treat this as a production accounting release.
-
-Installation
-Replace the current app.js and index.html together with the files in this package. Preserve the existing Supabase configuration, storage keys and farm records. Take a full backup before updating.
+Important limitations / deployment status
+- This is a tested source/package update, not a claim of live production deployment. Browser/device UI testing, Supabase live-sync testing, GitHub Pages deployment and multi-device reconciliation have not been performed in this environment.
+- Existing legacy payroll.paid and salaryPayments are both included in the month calculation. Before first use, reconcile any historical payment that was duplicated into both sources; this update does not automatically delete or rewrite old records.
+- Legacy advances are counted from the advances register by payment date. Historical advances that exist only as expense entries and were not linked into advances may need manual reconciliation.
+- The structured Yes/No discipline checklist, employee portal authentication/RLS, and complete unified transaction-ID ledger are not implemented in this package. Existing old records remain intact.
+- Back up the farm workspace before installing. Replace the hosted app.js and index.html together; retain the existing Supabase project and application storage namespace. Do not clear browser storage.

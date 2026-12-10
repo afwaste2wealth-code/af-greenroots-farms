@@ -1,0 +1,9 @@
+INSTALLATION — A&F GREENROOTS FARMS v2.04
+
+1. Download and extract the ZIP.
+2. Back up the current farm records from Settings & Backup on each device.
+3. Replace the existing hosted index.html and app.js with the two files in this package.
+4. Keep the existing Supabase configuration, manifest, icons and other hosted assets unchanged.
+5. Open the application and refresh/reload. Do not clear browser data or local storage.
+6. Check employee monthly allowances and a sample employee statement before recording new payments.
+7. If using a static host such as GitHub Pages, publish both files together. This package does not itself deploy to GitHub Pages.
