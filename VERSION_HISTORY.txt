@@ -23,3 +23,15 @@ v2.07 — Employee Payments & Advances sorting
 - Added a Last updated column to make the timestamp used for ordering visible.
 - Older records without timestamps remain visible and use a stable fallback order.
 - Existing storage keys and records are preserved; no data migration is required.
+
+
+v2.08 — Record deletion reliability fix
+- Fixed record deletion when a stored record ID is numeric but the table button supplies a string ID.
+- Deletion now compares record IDs consistently as strings, preserving unrelated records.
+- Cloud deletion tombstones continue to be recorded for synchronisation.
+
+
+v2.09 — Automatic employee IDs
+- New employee records receive the next available EMP### code automatically, starting at EMP001.
+- Existing employee IDs are preserved; the generator scans existing IDs and uses the next unused number.
+- Employee ID field is read-only in the new employee form and revalidated when saving.

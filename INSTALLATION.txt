@@ -11,3 +11,9 @@ The preview uses the current month-ledger calculation. Negative balances are sho
 
 
 v2.07 sorting update: Back up your data, then replace app.js and index.html together. Do not clear browser storage. Employee Payments & Advances is displayed newest-date-first; within the same date, the most recently updated record appears first.
+
+
+v2.08 deletion fix: Back up first, then replace app.js and index.html together. Do not clear browser storage. In Salary Advances, use Delete on the exact transaction row for 10/12/2026 belonging to Nalukeera Judith, then confirm. Allow cloud sync to complete.
+
+
+v2.09 employee ID update: Back up your records, then replace app.js and index.html together. Do not clear browser storage. When adding a new employee, the Employee ID is generated automatically as the next unused EMP### value. Existing employee IDs remain unchanged.
