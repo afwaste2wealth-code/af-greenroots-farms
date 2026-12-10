@@ -1,9 +1,10 @@
-INSTALLATION — A&F GREENROOTS FARMS v2.04
+A&F GREENROOTS FARMS v2.06 — INSTALLATION
 
-1. Download and extract the ZIP.
-2. Back up the current farm records from Settings & Backup on each device.
-3. Replace the existing hosted index.html and app.js with the two files in this package.
-4. Keep the existing Supabase configuration, manifest, icons and other hosted assets unchanged.
-5. Open the application and refresh/reload. Do not clear browser data or local storage.
-6. Check employee monthly allowances and a sample employee statement before recording new payments.
-7. If using a static host such as GitHub Pages, publish both files together. This package does not itself deploy to GitHub Pages.
+1. Download and extract this ZIP.
+2. Back up your existing farm records using Settings & Backup.
+3. Replace app.js and index.html together in your existing hosting location.
+4. Keep the same Supabase project, browser storage and farm workspace. Do NOT clear browser storage or create a new workspace.
+5. Reload the application and open Business Management > Salary Advances (Employee Payments & Advances).
+6. Click Add record, select an employee, and review the balance preview before entering/saving a payment. Change the date to view another month's balance. The projected balance updates as you enter an amount.
+
+The preview uses the current month-ledger calculation. Negative balances are shown as debt. This update does not constitute a full reconciliation of legacy payroll recovery records. The package has not been deployed to GitHub Pages or live-tested against Supabase or multiple devices.

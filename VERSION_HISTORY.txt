@@ -1,19 +1,17 @@
-A&F GREENROOTS FARMS LTD — VERSION 2.04 UPDATE
+A&F GREENROOTS FARMS — VERSION 2.06
 
-Included in this update
-- Preserves the existing application identity and local storage keys: AF_GREENROOTS_FARMS / afGreenRoots_v1 / afGreenRootsProfile_v1 / afGreenRootsPersonalPortfolio_v1.
-- Monthly allowance accrual uses each employee's monthlyAllowance, with legacy rate fallback where monthlyAllowance is blank.
-- Calendar-day denominator is used; Present = 1, Half day = 0.5, all other attendance statuses = 0.
-- Duplicate attendance dates are collapsed to one entry, using the latest saved record where timestamps are available.
-- Salary payment entry now displays advances, prior debt and the calculated month balance; it no longer blocks an overpayment, allowing debt to roll into subsequent months.
-- Approved monthly performance awards are included in the employee month calculation.
-- Employee statement and director dashboard show the updated month calculation and outstanding month-end balances.
-- Advances form no longer asks for recovered amounts or repayment arrangements. Existing legacy recovery fields are not erased from stored records.
-- Employee table now displays Monthly allowance.
+Employee Payments & Advances: live balance preview
+- Selecting an employee now displays the employee's allowance earned to the selected payment date, payments/advances already issued in the month, previous carried debt, current balance before payment, and projected balance after the amount being entered.
+- Preview refreshes when the employee, payment date, or payment amount changes.
+- Negative balances are clearly highlighted and described as debt carried forward.
+- When editing an existing payment, its amount is excluded from the prior-issued total so it is not counted twice in the preview.
+- Payment method defaults to Cash; purpose defaults to Salary advance. Both remain editable.
+- Existing app identity and storage keys are retained.
 
-Important limitations / deployment status
-- This is a tested source/package update, not a claim of live production deployment. Browser/device UI testing, Supabase live-sync testing, GitHub Pages deployment and multi-device reconciliation have not been performed in this environment.
-- Existing legacy payroll.paid and salaryPayments are both included in the month calculation. Before first use, reconcile any historical payment that was duplicated into both sources; this update does not automatically delete or rewrite old records.
-- Legacy advances are counted from the advances register by payment date. Historical advances that exist only as expense entries and were not linked into advances may need manual reconciliation.
-- The structured Yes/No discipline checklist, employee portal authentication/RLS, and complete unified transaction-ID ledger are not implemented in this package. Existing old records remain intact.
-- Back up the farm workspace before installing. Replace the hosted app.js and index.html together; retain the existing Supabase project and application storage namespace. Do not clear browser storage.
+Validation performed:
+- Node JavaScript syntax check passed.
+- ZIP archive integrity check passed after packaging.
+
+Limitations:
+- This is a UI preview enhancement based on the application's current employeeMonthLedger calculation. It does not resolve all legacy payroll/recovery migration issues.
+- No live browser interaction, Supabase sync, multi-device test, or GitHub Pages deployment was performed.
