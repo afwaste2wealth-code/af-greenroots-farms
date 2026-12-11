@@ -9,4 +9,6 @@ A&F GREENROOTS FARMS — VERSION 2.12
 
 This package passed JavaScript syntax validation and ZIP integrity checks. It has not been browser-tested against your live Supabase workspace in this environment.
 
-Version 2.13: Settings & Backup > Display preferences now includes background/colour themes and text size, alongside date and time formats. Preferences are saved and included in full backup/restore.
+Version 2.14: Settings & Backup > Display preferences now includes background/colour themes and text size, alongside date and time formats. Preferences are saved and included in full backup/restore.
+
+2.15: Back up before replacing app.js and index.html. Test on a separate copy before production. Existing Stores records remain separate.
