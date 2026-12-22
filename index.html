@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#174d35">
-<title>A&F GreenRoots Farms | Management System v2.10</title>
+<title>A&F GreenRoots Farms | Management System v2.18</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="greenroots-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="greenroots-icon.svg">
@@ -37,9 +37,9 @@ body[data-fontsize="small"]{font-size:13px}body[data-fontsize="normal"]{font-siz
   <h1>A&F GreenRoots Farms Ltd</h1>
   <p>Sign in to the GreenRoots cloud to keep your farm records available on your laptop and phone.</p>
   <div class="field"><label>Email address</label><input id="cloudEmail" type="email" placeholder="Your email address" autocomplete="username"></div>
-  <div class="field"><label>Password (minimum 8 characters)</label><input id="cloudPassword" type="password" placeholder="Create or enter your password" autocomplete="current-password"></div>
-  <div class="actions"><button class="btn primary" id="cloudRegister">Create cloud account</button><button class="btn" id="cloudLogin">Sign in</button></div>
-  <p id="cloudMessage" class="notice" style="margin-top:14px">Connect to the cloud using your account. Use the same account on both devices.</p>
+  <div class="field"><label>Password (minimum 8 characters)</label><input id="cloudPassword" type="password" placeholder="Enter your existing password" autocomplete="current-password"></div>
+  <div class="actions"><button class="btn" id="cloudLogin">Sign in</button></div>
+  <p id="cloudMessage" class="notice" style="margin-top:14px">Use your existing Director account. Staff access is not enabled in this pilot.</p>
   <p class="muted">If you create an account and email confirmation is enabled, confirm the email first, then return here and sign in.</p>
 </div>
 <div id="setupScreen" class="setup hidden">
@@ -63,7 +63,7 @@ body[data-fontsize="small"]{font-size:13px}body[data-fontsize="normal"]{font-siz
 <aside class="sidebar" id="sidebar">
   <div class="brand"><strong>🌱 A&F GreenRoots</strong><small>FARMS LTD · MANAGEMENT SYSTEM</small><div class="motto">Growing Life. Nurturing Wealth.</div></div>
   <div id="navigation"></div>
-  <div class="sidefoot">Independent farm workspace<br>Build 2.06 · Cloud sync</div>
+  <div class="sidefoot">Independent farm workspace<br>Build 2.18 · Cloud sync</div>
 </aside>
 <main class="main">
   <div class="topbar">
@@ -76,6 +76,6 @@ body[data-fontsize="small"]{font-size:13px}body[data-fontsize="normal"]{font-siz
 </div>
 <div id="modalRoot"></div>
 <input type="file" id="restoreFile" accept=".json,application/json" class="hidden">
-<script src="app.js"></script>
+<script src="app.js?v=2.18"></script>
 </body>
 </html>
