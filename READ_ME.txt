@@ -1,2 +1,1 @@
-READ-ONLY REVIEW PREVIEW — NOT PRODUCTION RELEASE
-Adds Cloud Members listing and role overview; no staff activation, permission editing, livestock integration or database changes. Existing Director-only authentication retained. JavaScript syntax checked; live browser and cloud not tested. Use separate test deployment, not production. Existing data keys unchanged.
+v2.19.1 review preview: fixes membership and roles functions being outside application scope, adds request timeout and empty result message. Upload both files after backup. Read-only; no database changes. Staff account creation remains disabled. Live cloud test pending.
